@@ -1,0 +1,54 @@
+"""
+Task-01:
+Create a bar chart or histogram to visualize distribution of categorical/continuous variable.
+Example uses age and gender distributions.
+"""
+
+import os
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set(style="whitegrid")
+
+# Option A: Read from CSV file (uncomment if you have a local CSV)
+# df = pd.read_csv("your_data.csv")
+
+# Option B: Create sample dataset if no file provided
+df = pd.DataFrame({
+    "age": [18, 20, 22, 24, 26, 28, 30, 32, 35, 37, 40, 41, 45, 50, 55, 60, 65, 70, 75, 80],
+    "gender": [
+        "Female", "Male", "Female", "Male", "Female", "Male", "Female", "Male", "Female",
+        "Male", "Female", "Male", "Female", "Male", "Female", "Male", "Female", "Male",
+        "Female", "Male"
+    ]
+})
+
+# 1) Histogram for age distribution
+plt.figure(figsize=(9, 5))
+sns.histplot(df["age"], bins=10, kde=True, color="cornflowerblue")
+plt.title("Age Distribution (Histogram)")
+plt.xlabel("Age")
+plt.ylabel("Count")
+plt.tight_layout()
+out_hist = "age_distribution_histogram.png"
+plt.savefig(out_hist, dpi=150)
+plt.show()
+
+# 2) Bar chart for gender distribution
+gender_counts = df["gender"].value_counts().reset_index()
+gender_counts.columns = ["gender", "count"]
+
+plt.figure(figsize=(6, 5))
+sns.barplot(x="gender", y="count", data=gender_counts, palette="pastel")
+plt.title("Gender Distribution (Bar Chart)")
+plt.xlabel("Gender")
+plt.ylabel("Count")
+for idx, row in gender_counts.iterrows():
+    plt.text(idx, row["count"] + 0.1, int(row["count"]), ha="center", va="bottom")
+plt.tight_layout()
+out_bar = "gender_distribution_bar.png"
+plt.savefig(out_bar, dpi=150)
+plt.show()
+
+print(f"Saved files: {os.path.abspath(out_hist)}, {os.path.abspath(out_bar)}")
